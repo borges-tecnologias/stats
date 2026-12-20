@@ -25,7 +25,7 @@ de 3 pontos (•••) você abre a lista de processos da GPU e do sistema, e p
 ### Pelo pacote .deb (recomendado)
 
 ```bash
-sudo apt install ./dist/Stats-build.01-linux-amd64.deb   # a partir de ~/Documentos/Projetos/stats
+sudo apt install ./dist/Stats-build.02-linux-amd64.deb   # a partir de ~/Documentos/Projetos/stats
 sudo apt remove stats-overlay                            # desinstalar
 ```
 
@@ -94,7 +94,7 @@ deles derruba a sessão gráfica.
 
 Gera `/home/israelborges/Documentos/Projetos/stats/dist/Stats-build.<NN>-linux-amd64.deb`.
 O `<NN>` sobe sozinho a cada execução (`01`, `02`, …). Dentro do pacote, a versão
-fica como `<VERSION>+build<NN>` (ex.: `1.0.0+build01`), para o apt reconhecer
+fica como `<VERSION>+build<NN>` (ex.: `1.0.0+build02`), para o apt reconhecer
 atualizações.
 
 ## Backup
@@ -109,7 +109,7 @@ A cada alteração, rode `./backup.sh`. Ele compacta a pasta `stats-source/` em:
 - `<NN>` é o número do build, que sobe sozinho dentro da mesma versão (`01`, `02`, …)
   e recomeça em `01` quando a versão muda.
 
-Exemplo: `stats-1.0.build.01.tar.gz`, `stats-1.0.build.02.tar.gz`, `stats-1.1.build.01.tar.gz`.
+Exemplo: `stats-1.0.build.0.tar.gz`, `stats-1.0.build.02.tar.gz`, `stats-1.1.build.03.tar.gz`.
 
-Para restaurar: `tar -xzf stats-1.0.build.01.tar.gz` (extrai a pasta `stats-source/`).
+Para restaurar: `tar -xzf stats-1.0.build.02.tar.gz` (extrai a pasta `stats-source/`).
 # stats
