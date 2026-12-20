@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.1.0] - 2026-12-19
+
+### Adicionado
+- Medição de CPU na pílula (média de todos os núcleos), com mini barra.
+
+### Alterado
+- Nova ordem da pílula: CPU · RAM · GPU · VRAM.
+
 ## [1.0.0] - 2026-12-18
 
 ### Adicionado

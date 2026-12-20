@@ -1,15 +1,15 @@
 # Stats Overlay
 
 Monitor flutuante, translúcido e discreto para Ubuntu 26.04 (GNOME). Fica sempre
-acima das outras janelas e mostra **uso da GPU**, **VRAM** e **RAM**. Pelo botão
+acima das outras janelas e mostra **CPU**, **RAM**, **GPU** e **VRAM**. Pelo botão
 de 3 pontos (•••) você abre a lista de processos da GPU e do sistema, e pode
 **parar (■)** ou **matar (☠)** qualquer um deles.
 
 ```
-┌──────────────────────────────────────────────────────────┐
-│ GPU 12% 38°  │  VRAM 14.8G / 15.9G  │  RAM 11.8G / 46.0G  ••• │
-│ ▬▬▬───────   │  ▬▬▬▬▬▬▬▬▬▬▬▬▬▬──    │  ▬▬▬▬──────────     │
-└──────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────┐
+│ CPU 23%   │  RAM 11.8G / 46.0G  │  GPU 12% 38°  │  VRAM 14.8G / 15.9G  ••• │
+│ ▬▬──────  │  ▬▬▬▬──────────     │  ▬▬▬───────   │  ▬▬▬▬▬▬▬▬▬▬▬▬▬▬──        │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Requisitos
@@ -71,7 +71,7 @@ deles derruba a sessão gráfica.
   a própria posição; pelo XWayland as duas coisas funcionam.
 - A GPU é lida com `nvidia-smi` a cada 1,5 s; a lista de processos da GPU vem de
   `nvidia-smi -q -x` (inclui os tipos C = compute e G = gráfico).
-- A RAM e os processos do sistema vêm do `psutil` (top 25 por memória).
+- CPU (média de todos os núcleos), RAM e processos do sistema vêm do `psutil` (top 25 por memória).
 - As leituras rodam em threads, então a interface não trava.
 - As configurações ficam em `~/.config/stats-overlay/config.json`.
 

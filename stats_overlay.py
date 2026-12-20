@@ -31,7 +31,7 @@ from gi.repository import Gdk, GLib, Gtk, Pango  # noqa: E402
 import psutil  # noqa: E402
 
 APP_NAME = "Stats Overlay"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 CONFIG_DIR = Path(GLib.get_user_config_dir()) / "stats-overlay"
 CONFIG_FILE = CONFIG_DIR / "config.json"
 
@@ -628,14 +628,14 @@ class Overlay(Gtk.Window):
         drag.add(pill)
         root.pack_start(drag, False, False, 0)
 
+        self.m_cpu = Metric("CPU")
+        self.m_ram = Metric("RAM")
         self.m_gpu = Metric("GPU")
         self.m_vram = Metric("VRAM")
-        self.m_ram = Metric("RAM")
-        pill.pack_start(self.m_gpu, False, False, 0)
-        pill.pack_start(self._sep(), False, False, 0)
-        pill.pack_start(self.m_vram, False, False, 0)
-        pill.pack_start(self._sep(), False, False, 0)
-        pill.pack_start(self.m_ram, False, False, 0)
+        for i, m in enumerate((self.m_cpu, self.m_ram, self.m_gpu, self.m_vram)):
+            if i:
+                pill.pack_start(self._sep(), False, False, 0)
+            pill.pack_start(m, False, False, 0)
 
         self.dots = Gtk.Button(label="•••")
         self.dots.set_relief(Gtk.ReliefStyle.NONE)
@@ -814,13 +814,15 @@ class Overlay(Gtk.Window):
         def work():
             g = self.gpu.stats() if self.gpu.available else None
             vm = psutil.virtual_memory()
-            GLib.idle_add(self._apply_stats, g, vm)
+            cpu = psutil.cpu_percent(None)  # % desde a leitura anterior (a 1ª dá 0)
+            GLib.idle_add(self._apply_stats, g, vm, cpu)
 
         threading.Thread(target=work, daemon=True).start()
         return True
 
-    def _apply_stats(self, g, vm):
+    def _apply_stats(self, g, vm, cpu):
         self._busy_stats = False
+        self.m_cpu.update(f"{cpu:.0f}%", "", cpu / 100)
         if g:
             temp = f"{g['temp']}°" if g.get("temp") else ""
             self.m_gpu.update(f"{g['util']:.0f}%", temp, g["util"] / 100)
