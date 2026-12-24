@@ -12,6 +12,9 @@ de 3 pontos (•••) você abre a lista de processos da GPU e do sistema, e p
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
+> **Windows 11:** há uma versão em Rust na pasta [`windows/`](windows/README.md).
+> O restante deste arquivo trata da versão para Ubuntu.
+
 ## Requisitos
 
 - Ubuntu 26.04 com GNOME (Wayland ou X11)

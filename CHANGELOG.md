@@ -2,6 +2,16 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.2.0] - 2026-12-24
+
+### Adicionado
+- Versão para Windows 11, reescrita em Rust, na pasta `windows/`: um único
+  `.exe`, gerado em `dist/Stats-build.<NN>-windows-amd64.exe`.
+- Só no Windows: uso de GPU por processo, tema claro, ícone na bandeja, opção
+  "Iniciar com o Windows" e painel que abre para cima perto da base da tela.
+
+A versão Linux não mudou e continua em 1.1.0.
+
 ## [1.1.0] - 2026-12-19
 
 ### Adicionado
